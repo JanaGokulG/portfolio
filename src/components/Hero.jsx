@@ -100,10 +100,13 @@ export default function Hero() {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="profile-avatar">
-            <svg viewBox="0 0 24 24">
-              <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
-            </svg>
+          <div className="profile-avatar-wrapper">
+            <div className="profile-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+              </svg>
+            </div>
+            <span className="profile-avatar-badge" title="Available for work"></span>
           </div>
           <h3 className="profile-title">Jana Gokul G</h3>
           <p className="profile-desc">Software Engineering Student &amp; Backend Developer.</p>
