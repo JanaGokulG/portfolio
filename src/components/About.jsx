@@ -2,10 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { openLatestResume } from '../utils/resume';
 
 const terminalData = {
-  whoami: "Jana Gokul G — 3rd year M.Sc. Software Systems student at PSG College of Technology. Focused on Backend Web Development, Data Structures, and Machine Learning.",
-  education: "• M.Sc. in Software Systems (5-Year Integrated Master's Programme)\n  PSG College of Technology, Coimbatore (2024 - 2029) | CGPA: 8.80\n• XII (State Board) — Adharsh Vidhyalaya Matric. Hr. Sec. School, Palladam (2024) | 97.17%\n• X (State Board) — Adharsh Vidhyalaya Matric. Hr. Sec. School, Palladam (2022)",
-  skills: "• Languages: Python, C, C++, JavaScript\n• Databases & Tools: Oracle, PostgreSQL, MongoDB, Git\n• Platforms: Linux, Windows",
-  projects: "• FTP Server (Python GUI Shell)\n• Nexus (Classroom LMS Platform on React + Express + PG)\n• Autotrading System (Python + Tkinter + yfinance API)\n• Tale Treasury (MERN Stack + Mistral ML Storyteller)"
+  whoami: "Jana Gokul G — 3rd-year M.Sc. Software Systems student at PSG College of Technology, Department of Applied Mathematics and Computational Sciences.",
+  education: "• M.Sc. in Software Systems (5-Year Integrated Master's Programme)\n  PSG College of Technology, Coimbatore (2024 - 2029) | CGPA: 8.80\n• XII (State Board) — Adharsh Vidhyalaya Matric. Hr. Sec. School, Palladam (2024) | 97.17%\n• X (State Board) — Adharsh Vidhyalaya Matric. Hr. Sec. School, Palladam (2022) | 96.00%",
+  skills: "• Programming Languages: Python, C, C++, JavaScript, Java\n• Web Development: MERN Stack (MongoDB, Express, React, Node.js)\n• Databases: Oracle, MongoDB\n• Tools & APIs: Git, Tkinter, yfinance API, POSIX APIs, Mistral ML Model\n• Operating Systems: Linux, Windows",
+  projects: "• Tale Treasury (MERN Stack + Mistral ML Model)\n• Unified Admin Console (UAC in C + POSIX APIs)\n• Autotrading System (Python + Tkinter + yfinance API)",
+  activities: "• Deputy Coordinator for Axios 2026, QA Team\n• Organized peer-learning sessions\n• Certification: Prompt Engineering"
 };
 
 export default function About() {
@@ -161,8 +162,8 @@ export default function About() {
             </div>
           </div>
           <div style={{ padding: '0 1.5rem 1.5rem 1.5rem' }}>
-            <div className="terminal-btn-grid">
-              {['whoami', 'education', 'skills', 'projects'].map((cmd) => (
+            <div className="terminal-btn-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(80px, 1fr))' }}>
+              {['whoami', 'education', 'skills', 'projects', 'activities'].map((cmd) => (
                 <button
                   key={cmd}
                   className={`terminal-btn ${activeCmd === cmd ? 'active' : ''}`}

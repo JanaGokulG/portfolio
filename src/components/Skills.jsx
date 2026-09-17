@@ -2,21 +2,22 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const skillCategories = {
   lang: [
-    { name: 'Python', pct: 85 },
-    { name: 'C++', pct: 75 },
-    { name: 'Oracle SQL', pct: 72 },
-    { name: 'Java', pct: 65 }
+    { name: 'Python', pct: 88 },
+    { name: 'C & C++', pct: 82 },
+    { name: 'JavaScript', pct: 85 },
+    { name: 'Java', pct: 70 }
   ],
-  front: [
-    { name: 'HTML5 / CSS3', pct: 95 },
-    { name: 'JavaScript', pct: 88 },
-    { name: 'Bootstrap', pct: 60 }
+  web: [
+    { name: 'React & Node.js', pct: 84 },
+    { name: 'Express.js & REST APIs', pct: 82 },
+    { name: 'MongoDB & Oracle SQL', pct: 80 },
+    { name: 'HTML5 / CSS3', pct: 90 }
   ],
-  back: [
-    { name: 'React', pct: 30 },
-    { name: 'Node.js / Express', pct: 25 },
-    { name: 'MongoDB', pct: 35 },
-    { name: 'Git & GitHub', pct: 80 }
+  tools: [
+    { name: 'Git & GitHub', pct: 88 },
+    { name: 'POSIX APIs & Linux', pct: 85 },
+    { name: 'Mistral ML Model API', pct: 80 },
+    { name: 'Tkinter & yfinance API', pct: 82 }
   ]
 };
 
@@ -89,33 +90,33 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* Category 2: Frontend */}
+        {/* Category 2: Web Development */}
         <div className="skill-cat-card glass-card reveal visible">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
               <path d="M8 21h8M12 17v4" />
             </svg>
-            Frontend
+            Web Development
           </h3>
           <div className="skill-items-grid">
-            {skillCategories.front.map((s) => (
+            {skillCategories.web.map((s) => (
               <SkillRow key={s.name} skill={s} />
             ))}
           </div>
         </div>
 
-        {/* Category 3: Backend & Systems */}
+        {/* Category 3: Databases & Tools */}
         <div className="skill-cat-card glass-card reveal visible">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <ellipse cx="12" cy="5" rx="9" ry="3" />
               <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
             </svg>
-            Backend &amp; Tools
+            Databases &amp; Tools
           </h3>
           <div className="skill-items-grid">
-            {skillCategories.back.map((s) => (
+            {skillCategories.tools.map((s) => (
               <SkillRow key={s.name} skill={s} />
             ))}
           </div>
