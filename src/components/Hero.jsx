@@ -119,7 +119,7 @@ export default function Hero() {
                 </svg>
                 Active Projects
               </span>
-              <span className="profile-stat-val">04</span>
+              <span className="profile-stat-val">06</span>
             </div>
             <div className="profile-stat-item">
               <span className="profile-stat-label">

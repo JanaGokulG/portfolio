@@ -5,7 +5,7 @@ const terminalData = {
   whoami: "Jana Gokul G — 3rd-year M.Sc. Software Systems student at PSG College of Technology, Department of Applied Mathematics and Computational Sciences.",
   education: "• M.Sc. in Software Systems (5-Year Integrated Master's Programme)\n  PSG College of Technology, Coimbatore (2024 - 2029) | CGPA: 8.80\n• XII (State Board) — Adharsh Vidhyalaya Matric. Hr. Sec. School, Palladam (2024) | 97.17%\n• X (State Board) — Adharsh Vidhyalaya Matric. Hr. Sec. School, Palladam (2022) | 96.00%",
   skills: "• Programming Languages: Python, C, C++, JavaScript, Java\n• Web Development: MERN Stack (MongoDB, Express, React, Node.js)\n• Databases: Oracle, MongoDB\n• Tools & APIs: Git, Tkinter, yfinance API, POSIX APIs, Mistral ML Model\n• Operating Systems: Linux, Windows",
-  projects: "• Tale Treasury (MERN Stack + Mistral ML Model)\n• Unified Admin Console (UAC in C + POSIX APIs)\n• Autotrading System (Python + Tkinter + yfinance API)",
+  projects: "• Tale Treasury (MERN Stack + Groq API + SSE)\n• Deepfake Detection (Python + PyTorch + EfficientNet-B0 + Grad-CAM)\n• Autotrading System (Python + Tkinter + yfinance API)\n• Unified Admin Console (C + POSIX APIs)\n• Nexus LMS (React + Express + PostgreSQL)\n• FTP Server GUI (Python + Socket API)",
   activities: "• Deputy Coordinator for Axios 2026, QA Team\n• Organized peer-learning sessions\n• Certification: Prompt Engineering"
 };
 
@@ -69,12 +69,12 @@ export default function About() {
         if (entry.isIntersecting && !hasRun) {
           hasRun = true;
           
-          // Animate core projects (4)
+          // Animate core projects (6)
           let cp = 0;
           const cpTimer = setInterval(() => {
             cp += 1;
             setCoreProjects(cp);
-            if (cp >= 4) clearInterval(cpTimer);
+            if (cp >= 6) clearInterval(cpTimer);
           }, 100);
 
           // Animate CGPA (8.8)

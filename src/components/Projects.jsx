@@ -5,14 +5,34 @@ const projectsList = [
     id: 1,
     title: 'Tale Treasury',
     category: 'web',
-    date: 'March 2026 – April 2026',
+    date: 'February 2026 – April 2026',
     image: 'assets/tale_treasury.png',
-    tags: ['MERN Stack', 'Mistral ML Model', 'React.js', 'Node.js', 'MongoDB'],
-    desc: 'Built an interactive storytelling platform using the MERN stack. Integrated the Mistral ML model to generate real-time, AI-crafted stories personalized by genre, character, and plot choices selected by the user.',
+    tags: ['MERN Stack', 'Groq API', 'SSE', 'MongoDB Atlas', 'Google OAuth'],
+    desc: 'Built and deployed a full-stack MERN storytelling app (Vercel, Render, MongoDB Atlas) for children aged 8–11 with branching, choice-driven stories. Engineered an Express SSE proxy to the Groq LLM API for live chapter streaming with rate-limit retries and fallback across 3 models, plus MongoDB auto-save/restore, PDF export (jsPDF), JWT & Google OAuth login, and 6 achievement trophies.',
     github: 'https://github.com/JanaGokulG/Tale-Treasury',
   },
   {
     id: 2,
+    title: 'Deepfake Detection',
+    category: ['ai', 'python'],
+    date: 'August 2026 – October 2026',
+    image: 'assets/deepfake_detection.png',
+    tags: ['Python', 'PyTorch', 'EfficientNet-B0', 'Grad-CAM'],
+    desc: 'Built explainable deepfake detectors for images and videos using EfficientNet-B0 CNNs trained on GAN, diffusion, and Photoshop-manipulated data. Achieved 94.50% accuracy (98.91% ROC-AUC) on images and 98.75% accuracy (99.64% ROC-AUC) on videos, with Grad-CAM heatmaps, bounding boxes around manipulated regions, and timestamped frame-level video analysis.',
+    github: 'https://github.com/JanaGokulG',
+  },
+  {
+    id: 3,
+    title: 'Autotrading System',
+    category: 'python',
+    date: 'July 2025 – September 2025',
+    image: 'assets/trading_system.png',
+    tags: ['Python', 'Tkinter', 'yfinance API', 'Algorithms'],
+    desc: 'Simulated stock trades using real-time market data fetched via the yfinance API. Implemented 3 rolling-window strategies (full history, 5-candle, and 10-candle) combined by majority vote to generate Buy/Sell/Hold signals at every price point, paired with a Tkinter GUI for virtual portfolio management and full transaction history.',
+    github: 'https://github.com/JanaGokulG/AUTOTRADINGSYSTEM',
+  },
+  {
+    id: 4,
     title: 'Unified Admin Console (UAC)',
     category: 'systems',
     date: 'March 2026 – April 2026',
@@ -22,17 +42,7 @@ const projectsList = [
     github: 'https://github.com/JanaGokulG/unified-admin-interface',
   },
   {
-    id: 3,
-    title: 'Autotrading System',
-    category: 'python',
-    date: 'July 2025 – September 2025',
-    image: 'assets/trading_system.png',
-    tags: ['Python', 'Tkinter', 'yFinance API', 'Algorithms'],
-    desc: 'Simulated stock trades using real-time market data fetched via the yfinance API. Built an interactive GUI with Tkinter for managing a virtual portfolio and tracking transaction history.',
-    github: 'https://github.com/JanaGokulG/AUTOTRADINGSYSTEM',
-  },
-  {
-    id: 4,
+    id: 5,
     title: 'Nexus (Nucleus) LMS',
     category: 'web',
     date: '2025',
@@ -42,7 +52,7 @@ const projectsList = [
     github: 'https://github.com/JanaGokulG',
   },
   {
-    id: 5,
+    id: 6,
     title: 'FTP Server GUI',
     category: 'python',
     date: '2025',
@@ -57,7 +67,9 @@ export default function Projects() {
   const [filter, setFilter] = useState('all');
 
   const filteredProjects = projectsList.filter(
-    (p) => filter === 'all' || p.category === filter
+    (p) =>
+      filter === 'all' ||
+      (Array.isArray(p.category) ? p.category.includes(filter) : p.category === filter)
   );
 
   return (
@@ -80,6 +92,12 @@ export default function Projects() {
           onClick={() => setFilter('web')}
         >
           React / MERN
+        </button>
+        <button
+          className={`filter-tab ${filter === 'ai' ? 'active' : ''}`}
+          onClick={() => setFilter('ai')}
+        >
+          AI / Deep Learning
         </button>
         <button
           className={`filter-tab ${filter === 'systems' ? 'active' : ''}`}
